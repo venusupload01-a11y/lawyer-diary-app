@@ -428,9 +428,9 @@ const requiredPaymentEntries = [
     id: "pay-proof-2026-12-10-15000",
     date: "2026-12-10",
     amount: 15000,
-    mode: "Unspecified",
-    reference: "-",
-    notes: "Mode and reference not supplied",
+    mode: "PhonePe",
+    reference: "T2612101516253684698388",
+    notes: "Paid to PPPawar (priyanka0501@kotak) | UTR: 504695745858",
     attachment: {
       label: "Payment Proof - 10 Dec 2026",
       path: "https://drive.google.com/file/d/14p7fcW_34CoJOy3gbLZWgaGQE78Amerc/view?usp=drive_link"
