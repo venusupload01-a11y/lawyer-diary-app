@@ -425,6 +425,18 @@ const requiredExhibitEntries = [
 
 const requiredPaymentEntries = [
   {
+    id: "pay-proof-2026-12-10-15000",
+    date: "2026-12-10",
+    amount: 15000,
+    mode: "Unspecified",
+    reference: "-",
+    notes: "Mode and reference not supplied",
+    attachment: {
+      label: "Payment Proof - 10 Dec 2026",
+      path: "https://drive.google.com/file/d/14p7fcW_34CoJOy3gbLZWgaGQE78Amerc/view?usp=drive_link"
+    }
+  },
+  {
     id: "pay-money-order-daughter-2024-10-30",
     date: "2024-10-30",
     amount: 3000,
