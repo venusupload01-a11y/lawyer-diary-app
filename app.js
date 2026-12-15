@@ -25,7 +25,7 @@ function createSessionCaseData() {
       registrationDate: "2025-12-17",
       eFilingDate: "2025-12-15",
       firstHearingDate: "2025-12-19",
-      currentStage: "Filing of Say on Exh__ Unready",
+      currentStage: "Order on Exh",
       judge: "DISTRICT JUDGE-21 AND ADDL. SESSIONS JUDGE PUNE",
       acts: ["Limitation Act"],
       sections: ["5"],
@@ -35,6 +35,12 @@ function createSessionCaseData() {
       respondentAdvocate: "Shikh Amjad Sultan; Sayed Munawar Mehboob"
     },
     hearings: [
+      {
+        businessDate: "2026-12-11",
+        hearingDate: "2027-01-07",
+        purpose: "Order on Exh",
+        judge: "DISTRICT JUDGE-21 AND ADDL. SESSIONS JUDGE PUNE"
+      },
       {
         businessDate: "2026-04-22",
         hearingDate: "2026-06-08",
@@ -748,6 +754,7 @@ const requiredMainCaseHearings = [
 ];
 
 const requiredSessionCaseHearings = [
+  { businessDate: "2026-12-11", hearingDate: "2027-01-07", purpose: "Order on Exh", judge: "DISTRICT JUDGE-21 AND ADDL. SESSIONS JUDGE PUNE" },
   { businessDate: "2026-11-21", hearingDate: "2026-12-11", purpose: "Filing of Say on Exh__ Unready", judge: "DISTRICT JUDGE-21 AND ADDL. SESSIONS JUDGE PUNE" },
   { businessDate: "2026-10-09", hearingDate: "2026-11-21", purpose: "Filing of Say on Exh__ Unready", judge: "DISTRICT JUDGE-20 AND ADDL. SESSIONS JUDGE PUNE" },
   { businessDate: "2026-08-31", hearingDate: "2026-10-09", purpose: "Filing of Say on Exh__ Unready", judge: "DISTRICT JUDGE-20 AND ADDL. SESSIONS JUDGE PUNE" },
@@ -766,8 +773,8 @@ const requiredSessionCaseHearings = [
 const requiredSessionCaseNotes = [{
   id: "n-session-status-2026-12-11",
   title: "Session Court Status - 11-12-2026",
-  body: "eCourts update: Next Hearing Date 11-12-2026; stage Filing of Say on Exh__ Unready; District Judge-21 and Addl. Sessions Judge Pune.",
-  createdAt: "2026-11-23T10:00:00.000Z"
+  body: "eCourts update: Business Date 11-12-2026; Next Hearing Date 07-01-2027; stage Order on Exh; District Judge-21 and Addl. Sessions Judge Pune.",
+  createdAt: "2026-12-15T10:00:00.000Z"
 }];
 
 const requiredMainCaseNotes = [
@@ -1513,14 +1520,16 @@ function migrateState(data, options = {}) {
   if (options.caseId === SESSION_CASE_ID) {
     migrated.profile = {
       ...migrated.profile,
-      currentStage: "Filing of Say on Exh__ Unready",
+      currentStage: "Order on Exh",
       judge: "DISTRICT JUDGE-21 AND ADDL. SESSIONS JUDGE PUNE",
       petitionerAdvocate: "Pawar Anilkumar Uttamrao",
       respondents: ["Priyanka Prashant Jadhav etc.", "Palak Prashant Jadhav", "The State of Maharashtra"],
       respondentAdvocate: "Shikh Amjad Sultan; Sayed Munawar Mehboob"
     };
     requiredSessionCaseNotes.forEach((note) => {
-      if (!migrated.notes.some((item) => item.id === note.id)) migrated.notes.push(structuredClone(note));
+      const existing = migrated.notes.find((item) => item.id === note.id);
+      if (existing) Object.assign(existing, structuredClone(note));
+      else migrated.notes.push(structuredClone(note));
     });
   }
   return migrated;
